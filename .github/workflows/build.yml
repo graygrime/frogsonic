@@ -1,12 +1,13 @@
 name: build
 
 # Builds unsigned frogsonic installers for Windows (NSIS) and macOS (Apple Silicon)
-# and publishes them as a GitHub release. Run manually from the Actions tab,
-# or push a tag starting with "v".
+# and publishes them as a GitHub release. Runs on every push to main that touches
+# the app, or manually from the Actions tab.
 on:
   workflow_dispatch:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths-ignore: ["**.md", "branding/**"]
 
 permissions:
   contents: write
