@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { GRID_COVER_WARM_LIMIT } from '@/cover/layoutSizes';
 import { useWarmGridCovers } from '@/cover/useWarmGridCovers';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -7,7 +7,7 @@ import { useElementClientHeightById } from '@/lib/hooks/useResizeClientHeight';
 import { useCardGridMetrics } from '@/lib/hooks/useCardGridMetrics';
 import { useRemeasureGridVirtualizer } from '@/lib/hooks/useRemeasureGridVirtualizer';
 import { useVirtualizerScrollMargin } from '@/lib/hooks/useVirtualizerScrollMargin';
-import type { CardGridRowHeightVariant } from '@/lib/util/cardGridLayout';
+import { CARD_GRID_GAP_PX, type CardGridRowHeightVariant } from '@/lib/util/cardGridLayout';
 
 export type VirtualCardGridProps<T> = {
   items: readonly T[];
@@ -45,6 +45,15 @@ export type VirtualCardGridProps<T> = {
     displayCssPx: number;
     limit?: number;
   };
+  /**
+   * frogsonic: key (as returned by `itemKey`) of the item whose inline panel
+   * is open. The panel is rendered as an extra full-width row directly under
+   * that item's row, MusicBee-style.
+   */
+  expandedKey?: string | null;
+  renderExpanded?: (item: T) => React.ReactNode;
+  /** Height of the inline panel row in CSS px (row gap included by the grid). */
+  expandedHeightPx?: number;
 };
 
 /**
@@ -66,6 +75,9 @@ export function VirtualCardGrid<T>({
   presentationalWrappers = false,
   scrollRootId,
   warmGridCovers,
+  expandedKey = null,
+  renderExpanded,
+  expandedHeightPx = 0,
 }: VirtualCardGridProps<T>): React.JSX.Element {
   const warmLimit = warmGridCovers?.limit ?? GRID_COVER_WARM_LIMIT;
   const warmItems = useMemo(() => {
@@ -89,7 +101,14 @@ export function VirtualCardGrid<T>({
   const wrapRef = useRef<HTMLDivElement>(null);
   const { gridCols, rowHeightEst } = useCardGridMetrics(wrapRef, true, rowVariant, layoutSignal);
   const cols = singleColumn ? 1 : Math.max(1, gridCols);
-  const virtualRowCount = Math.max(0, Math.ceil(items.length / cols));
+  const dataRowCount = Math.max(0, Math.ceil(items.length / cols));
+  const expandedIndex = useMemo(() => {
+    if (expandedKey == null || !renderExpanded) return -1;
+    return items.findIndex((item, i) => itemKey(item, i) === expandedKey);
+  }, [expandedKey, renderExpanded, items, itemKey]);
+  /** Data row the inline panel sits under, or -1. */
+  const expandedRow = expandedIndex >= 0 ? Math.floor(expandedIndex / cols) : -1;
+  const virtualRowCount = dataRowCount + (expandedRow >= 0 ? 1 : 0);
   const scrollMetricsElementId = scrollRootId ?? APP_MAIN_SCROLL_VIEWPORT_ID;
   const scrollViewportClientHeight = useElementClientHeightById(scrollMetricsElementId);
   const overscan = Math.max(2, Math.ceil(scrollViewportClientHeight / Math.max(1, rowHeightEst)));
@@ -114,7 +133,9 @@ export function VirtualCardGrid<T>({
   const virtualizer = useVirtualizer({
     count: disableVirtualization ? 0 : virtualRowCount,
     getScrollElement,
-    estimateSize: () => rowHeightEst,
+    estimateSize: index => (expandedRow >= 0 && index === expandedRow + 1
+      ? expandedHeightPx + CARD_GRID_GAP_PX
+      : rowHeightEst),
     overscan,
     scrollMargin,
   });
@@ -126,7 +147,14 @@ export function VirtualCardGrid<T>({
     virtualRowCount,
   });
 
+  useEffect(() => {
+    if (disableVirtualization || virtualRowCount === 0) return;
+    virtualizer.measure();
+  }, [expandedRow, expandedHeightPx, disableVirtualization, virtualRowCount, virtualizer]);
+
   const wrapperRole = presentationalWrappers ? 'presentation' : undefined;
+  const expandedItem = expandedIndex >= 0 ? items[expandedIndex] : undefined;
+  const expandedPanel = expandedItem !== undefined && renderExpanded ? renderExpanded(expandedItem) : null;
 
   if (disableVirtualization) {
     return (
@@ -143,7 +171,13 @@ export function VirtualCardGrid<T>({
         }}
       >
         {items.map((item, i) => (
-          <React.Fragment key={itemKey(item, i)}>{renderItem(item)}</React.Fragment>
+          <React.Fragment key={itemKey(item, i)}>
+            {renderItem(item)}
+            {expandedPanel && expandedRow >= 0
+              && i === Math.min(items.length - 1, (expandedRow + 1) * cols - 1) && (
+              <div className="frog-flyout-row" style={{ gridColumn: '1 / -1' }}>{expandedPanel}</div>
+            )}
+          </React.Fragment>
         ))}
       </div>
     );
@@ -165,7 +199,26 @@ export function VirtualCardGrid<T>({
         }}
       >
         {virtualizer.getVirtualItems().map(vRow => {
-          const start = vRow.index * cols;
+          if (expandedRow >= 0 && vRow.index === expandedRow + 1) {
+            return (
+              <div
+                key={vRow.key}
+                role={wrapperRole}
+                className="frog-flyout-row"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  transform: `translateY(${vRow.start - scrollMargin}px)`,
+                }}
+              >
+                {expandedPanel}
+              </div>
+            );
+          }
+          const dataRow = expandedRow >= 0 && vRow.index > expandedRow + 1 ? vRow.index - 1 : vRow.index;
+          const start = dataRow * cols;
           const rowItems = items.slice(start, start + cols);
           // `vRow.start` is measured from the scroll element's top; our wrapper
           // already sits `scrollMargin` below that, so subtract to land back

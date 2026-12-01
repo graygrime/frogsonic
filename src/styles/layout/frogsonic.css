@@ -1,0 +1,362 @@
+/* ─── frogsonic: MusicBee-style shell ───────────────────────────────────────
+   Player bar on top, a tab row under it, then artist panel | content | queue.
+   Desktop only; mobile keeps the upstream layout. */
+
+:root {
+  --frog-tabs-height: 30px;
+}
+
+.app-shell.frog-layout:not([data-mobile]) {
+  grid-template-rows: var(--player-height) var(--frog-tabs-height) minmax(0, 1fr);
+  grid-template-areas:
+    "player  player player"
+    "tabs    tabs   tabs"
+    "sidebar main   queue";
+}
+
+.app-shell.frog-layout[data-titlebar]:not([data-mobile]) {
+  grid-template-rows: var(--titlebar-height) var(--player-height) var(--frog-tabs-height) minmax(0, 1fr);
+  grid-template-areas:
+    "titlebar titlebar titlebar"
+    "player   player   player"
+    "tabs     tabs     tabs"
+    "sidebar  main     queue";
+}
+
+/* Floating player bar: it leaves the grid, the tab row moves to the top. */
+.app-shell.frog-layout.floating-player:not([data-mobile]) {
+  grid-template-rows: var(--frog-tabs-height) minmax(0, 1fr);
+  grid-template-areas:
+    "tabs    tabs   tabs"
+    "sidebar main   queue";
+}
+
+.app-shell.frog-layout[data-titlebar].floating-player:not([data-mobile]) {
+  grid-template-rows: var(--titlebar-height) var(--frog-tabs-height) minmax(0, 1fr);
+  grid-template-areas:
+    "titlebar titlebar titlebar"
+    "tabs     tabs     tabs"
+    "sidebar  main     queue";
+}
+
+.app-shell.frog-layout:not([data-mobile]) .player-bar:not(.floating) {
+  border-top: none;
+  border-bottom: 1px solid var(--player-border);
+}
+
+/* ─── Tab row ─── */
+.frog-tab-bar {
+  grid-area: tabs;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 0 var(--space-3);
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--sidebar-border, var(--border-subtle));
+  z-index: 50;
+}
+
+.frog-tab-bar-toggle {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.frog-tab-bar-toggle:hover {
+  color: var(--accent);
+}
+
+.frog-tab-bar-logo {
+  align-self: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-right: var(--space-2);
+}
+
+.frog-tab-bar-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.frog-tab-bar-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.frog-tab {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.frog-tab:hover {
+  color: var(--text-primary);
+}
+
+.frog-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ─── Artist panel ─── */
+.frog-artist-panel {
+  grid-area: sidebar;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--sidebar-border, var(--border-subtle));
+}
+
+.frog-artist-panel-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0;
+}
+
+.frog-artist-row {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  padding: 0 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.frog-artist-row:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.frog-artist-row.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.frog-artist-avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: var(--radius-sm, 2px);
+  background: var(--card-placeholder-bg, var(--bg-card));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frog-artist-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frog-artist-avatar--initial {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.frog-artist-avatar--all {
+  background: var(--bg-elevated, var(--bg-card));
+}
+
+.frog-artist-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Artist chip on All Albums ─── */
+.frog-artist-chip {
+  all: unset;
+  cursor: pointer;
+  margin-left: var(--space-3);
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm, 2px);
+}
+
+.frog-artist-chip:hover {
+  background: var(--accent-dim);
+}
+
+/* ─── Inline album panel (flyout) ─── */
+.frog-flyout-row {
+  box-sizing: border-box;
+}
+
+.frog-flyout {
+  position: relative;
+  display: flex;
+  gap: var(--space-5);
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 3px);
+  overflow: hidden;
+}
+
+.frog-flyout-cover {
+  flex-shrink: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  background: var(--card-placeholder-bg, var(--bg-elevated));
+}
+
+.frog-flyout-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.frog-flyout-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.frog-flyout-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.frog-flyout-title {
+  all: unset;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-flyout-title:hover {
+  color: var(--accent);
+}
+
+.frog-flyout-play {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  color: var(--text-secondary);
+}
+
+.frog-flyout-play:hover {
+  color: var(--accent);
+}
+
+.frog-flyout-sub {
+  margin: 2px 0 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.frog-flyout-tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  flex: 1;
+  column-width: 260px;
+  column-gap: var(--space-6);
+  column-fill: auto;
+  overflow: hidden;
+}
+
+.frog-flyout-tracks li {
+  break-inside: avoid;
+}
+
+.frog-flyout-track {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 1px 4px;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  border-radius: 2px;
+}
+
+.frog-flyout-track:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.frog-flyout-track.playing {
+  color: var(--accent);
+}
+
+.frog-flyout-track-num {
+  min-width: 2.2em;
+  text-align: right;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.frog-flyout-track-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-flyout-track-time {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.frog-flyout-close {
+  all: unset;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  cursor: pointer;
+  display: flex;
+  color: var(--text-muted);
+}
+
+.frog-flyout-close:hover {
+  color: var(--text-primary);
+}
+
+.album-card--expanded .album-card-cover {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

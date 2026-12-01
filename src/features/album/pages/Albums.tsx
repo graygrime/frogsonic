@@ -67,6 +67,9 @@ import {
 import { librarySelectionForServer } from '@/lib/api/subsonicClient';
 import { usePsyLabDebugTraces } from '@/lib/perf/psyLabDebugTraces';
 import { ownedEntityKey } from '@/lib/util/ownedEntityKey';
+import { useFrogArtistFilterStore } from '@/features/frog/frogArtistFilterStore';
+import { useFrogArtistAlbums } from '@/features/frog/useFrogArtistAlbums';
+import FrogAlbumFlyout, { FROG_FLYOUT_HEIGHT_PX } from '@/features/frog/FrogAlbumFlyout';
 
 type SortType = AlbumBrowseSort;
 
@@ -202,6 +205,13 @@ export default function Albums() {
     [textSearchActive, textSearchVisibleAlbums, browseData.displayAlbums],
   );
   const visibleAlbums = textSearchActive ? (textSearchVisibleAlbums ?? []) : browseData.visibleAlbums;
+  // frogsonic: artist panel filter + inline album panel.
+  const frogArtist = useFrogArtistFilterStore(s => s.selected);
+  const clearFrogArtist = useFrogArtistFilterStore(s => s.clear);
+  const frogArtistAlbums = useFrogArtistAlbums(frogArtist);
+  const gridAlbums = frogArtist ? (frogArtistAlbums ?? []) : displayAlbums;
+  const [expandedAlbumKey, setExpandedAlbumKey] = useState<string | null>(null);
+  useEffect(() => { setExpandedAlbumKey(null); }, [frogArtist?.id]);
   const genreFiltered = textSearchActive ? selectedGenres.length > 0 : browseData.genreFiltered;
   const serverFilterActive = textSearchActive
     ? selectedGenres.length > 0 || textSearchYearBounds.active || losslessOnly || starredOnly
@@ -489,6 +499,17 @@ export default function Albums() {
                 ? t('albums.selectionCount', { count: selectedIds.size })
                 : t('albums.title')}
             </h1>
+            {frogArtist && (
+              <button
+                type="button"
+                className="frog-artist-chip"
+                onClick={clearFrogArtist}
+                data-tooltip={t('frog.clearArtist', 'Show all artists')}
+                data-tooltip-pos="bottom"
+              >
+                {frogArtist.name} <span aria-hidden="true">x</span>
+              </button>
+            )}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               {selectionMode && selectedIds.size > 0 ? (
                 <>
@@ -628,7 +649,7 @@ export default function Albums() {
                 <div ref={gridMeasureRef}>
                   {viewMode === 'table' ? (
                     <AlbumTable
-                      albums={displayAlbums}
+                      albums={gridAlbums}
                       itemKey={ownedEntityKey}
                       scrollRootId={ALBUMS_INPAGE_SCROLL_VIEWPORT_ID}
                       disableVirtualization={albumBrowsePlainLayout}
@@ -641,11 +662,16 @@ export default function Albums() {
                     />
                   ) : (
                     <VirtualCardGrid
-                      items={displayAlbums}
+                      items={gridAlbums}
                       itemKey={(a, _i) => ownedEntityKey(a)}
                       rowVariant="album"
                       disableVirtualization={albumBrowsePlainLayout}
-                      layoutSignal={displayAlbums.length}
+                      layoutSignal={gridAlbums.length}
+                      expandedKey={selectionMode ? null : expandedAlbumKey}
+                      expandedHeightPx={FROG_FLYOUT_HEIGHT_PX}
+                      renderExpanded={a => (
+                        <FrogAlbumFlyout album={a} onClose={() => setExpandedAlbumKey(null)} />
+                      )}
                       scrollRootId={ALBUMS_INPAGE_SCROLL_VIEWPORT_ID}
                       warmGridCovers={albumGridWarmCovers(
                         albumCellDisplayCssPx,
@@ -661,13 +687,18 @@ export default function Albums() {
                           selected={selectedIds.has(ownedEntityKey(a))}
                           onToggleSelect={(_id, opts) => toggleSelect(ownedEntityKey(a), opts)}
                           selectedAlbums={selectedAlbums}
+                          expanded={expandedAlbumKey === ownedEntityKey(a)}
+                          onOpen={() => {
+                            const key = ownedEntityKey(a);
+                            setExpandedAlbumKey(prev => (prev === key ? null : key));
+                          }}
                         />
                       )}
                     />
                   )}
                 </div>
               )}
-              {hasMore && (
+              {hasMore && !frogArtist && (
                 <InpageScrollSentinel
                   bindSentinel={bindLoadMoreSentinel}
                   loading={loadingMore}

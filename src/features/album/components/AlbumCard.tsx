@@ -52,6 +52,13 @@ interface AlbumCardProps {
    *  album chain. OFF by default so a collection grid doesn't fan out to the
    *  providers; the artist page opts its discography in. */
   allowExternalAlbum?: boolean;
+  /**
+   * frogsonic: when set, a click opens the inline album panel instead of the
+   * album page; double-click still opens the album page.
+   */
+  onOpen?: () => void;
+  /** frogsonic: this card's inline panel is open. */
+  expanded?: boolean;
 }
 
 function AlbumCard({
@@ -69,6 +76,8 @@ function AlbumCard({
   linkQuery,
   libraryResolve = false,
   allowExternalAlbum = false,
+  onOpen,
+  expanded = false,
 }: AlbumCardProps) {
   const { t } = useTranslation();
   const { isHolding, pressBind } = useLongPressAction({
@@ -121,13 +130,15 @@ function AlbumCard({
 
   const handleClick = (opts?: { shiftKey?: boolean }) => {
     if (selectionMode) { onToggleSelect?.(album.id, opts); return; }
+    if (onOpen) { onOpen(); return; }
     navigateToAlbum(album.id, { search: albumLinkQuery });
   };
 
   return (
     <div
-      className={`album-card card${selectionMode ? ' album-card--selectable' : ''}${selected ? ' album-card--selected' : ''}${isNowPlaying ? ' album-card--now-playing' : ''}`}
+      className={`album-card card${selectionMode ? ' album-card--selectable' : ''}${selected ? ' album-card--selected' : ''}${isNowPlaying ? ' album-card--now-playing' : ''}${expanded ? ' album-card--expanded' : ''}`}
       onClick={e => handleClick({ shiftKey: e.shiftKey })}
+      onDoubleClick={onOpen && !selectionMode ? () => navigateToAlbum(album.id, { search: albumLinkQuery }) : undefined}
       role="button"
       tabIndex={0}
       // The role's name comes from this label alone, so the marker's hidden

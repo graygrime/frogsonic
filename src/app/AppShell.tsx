@@ -5,7 +5,8 @@ import { navigatePathWithAlbumReturnTo, shouldSkipMainScrollResetOnRouteChange }
 import { getCurrentWebview } from '@tauri-apps/api/webview';
 import { PanelRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import Sidebar from '@/features/sidebar';
+import FrogTabBar from '@/features/frog/FrogTabBar';
+import FrogArtistPanel from '@/features/frog/FrogArtistPanel';
 import PlayerBar from '@/features/playback/components/PlayerBar';
 import BottomNav from '@/features/sidebar/components/BottomNav';
 import { useIsMobile } from '@/lib/hooks/useIsMobile';
@@ -259,14 +260,15 @@ export function AppShell() {
 
   return (
     <div
-      className={`app-shell ${floatingPlayerBar ? 'floating-player' : ''}`}
+      className={`app-shell frog-layout ${floatingPlayerBar ? 'floating-player' : ''}`}
       data-mobile={isMobile || undefined}
       data-mobile-player={isMobilePlayer || undefined}
       data-titlebar={showTitlebar || undefined}
       data-titlebar-platform={showMacTitlebar ? 'macos' : showLinuxTitlebar ? 'linux' : undefined}
       data-fullscreen={isWindowFullscreen || undefined}
       style={{
-        '--sidebar-width': isMobile ? '0px' : (isSidebarCollapsed ? '72px' : 'clamp(200px, 15vw, 220px)'),
+        // frogsonic: the left column is the artist panel; "collapsed" hides it.
+        '--sidebar-width': isMobile ? '0px' : (isSidebarCollapsed ? '0px' : 'clamp(180px, 14vw, 230px)'),
         '--queue-width': isMobile
           ? '0px'
           : (isQueueVisible ? `${queueWidth}px` : '0px')
@@ -278,11 +280,9 @@ export function AppShell() {
         <span className="dev-build-badge" aria-hidden>DEV</span>
       )}
       {!isMobile && (
-        <Sidebar
-          isCollapsed={isSidebarCollapsed}
-          toggleCollapse={() => setSidebarCollapsed(!isSidebarCollapsed)}
-        />
+        <FrogTabBar onToggleArtistPanel={() => setSidebarCollapsed(!isSidebarCollapsed)} />
       )}
+      {!isMobile && !isSidebarCollapsed && <FrogArtistPanel />}
       <main className="main-content">
         <div className="main-content-zoom">
         <header className="content-header">
