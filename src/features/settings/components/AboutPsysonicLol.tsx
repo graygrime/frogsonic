@@ -10,7 +10,7 @@ const WINDOW_MS = 60_000;
 
 /** Hardcoded About lol copy — intentionally not in locale files. */
 const MSG_HINT =
-  'To become a developer, you need to click the Psysonic logo 100 times within one minute.';
+  'To become a developer, you need to click the frogsonic logo 100 times within one minute.';
 
 const MSG_CONGRATS_TITLE = 'Congratulations.';
 const MSG_CONGRATS_SIGN_OFF = 'Sincerely, your maintainers.';
@@ -79,13 +79,13 @@ export function AboutPsysonicBrandHeader({
           type="button"
           onClick={onLogoClick}
           className="about-psysonic-logo-lol-hit"
-          aria-label="Psysonic"
+          aria-label="frogsonic"
         >
           <img src="/logo-psysonic.png" width={52} height={52} alt="" decoding="async" style={{ borderRadius: 14, display: 'block' }} />
         </button>
         <div>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-            Psysonic
+            frogsonic
           </div>
           <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
             {aboutVersionLabel} {appVersion}
@@ -144,7 +144,7 @@ export function AboutPsysonicBrandHeader({
                   <button
                     type="button"
                     className="about-psysonic-lol-inline-link"
-                    onClick={() => void openUrl('https://github.com/Psysonic/psysonic')}
+                    onClick={() => void openUrl('https://github.com/frogsonic/psysonic')}
                   >
                     GitHub
                   </button>

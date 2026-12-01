@@ -3,6 +3,6 @@ export const tray = {
   nextTrack: 'Neste spor',
   previousTrack: 'Forrige spor',
   showHide: 'Vis / Skjul',
-  exitPsysonic: 'Avslutt Psysonic',
+  exitPsysonic: 'Avslutt frogsonic',
   nothingPlaying: 'Ingenting spilles',
 };

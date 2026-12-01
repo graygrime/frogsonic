@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Назад',
-  orbitDoubleClickHint: 'Двойной клик, чтобы добавить этот трек в очередь Orbit',
+  orbitDoubleClickHint: 'Двойной клик, чтобы добавить этот трек в очередь Pond',
   playAll: 'Воспроизвести всё',
   shareAlbum: 'Поделиться альбомом',
   enqueue: 'В очередь',

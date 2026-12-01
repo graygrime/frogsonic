@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Πίσω',
-  orbitDoubleClickHint: 'Διπλό κλικ για την προσθήκη κομματιού στην ουρά Orbit',
+  orbitDoubleClickHint: 'Διπλό κλικ για την προσθήκη κομματιού στην ουρά Pond',
   playAll: 'Αναπαραγωγή όλων',
   shareAlbum: 'Κοινοποίηση',
   enqueue: 'Προσθήκη στην ουρά',

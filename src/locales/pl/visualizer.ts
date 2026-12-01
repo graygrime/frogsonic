@@ -18,7 +18,7 @@ export const visualizer = {
     enableNowPlayingHint: 'Dodaje wizualizator jako kartę na stronie Teraz odtwarzane.',
     enableFullscreen: 'Pokaż w odtwarzaczu pełnoekranowym',
     enableFullscreenHint: 'Dodaje wizualizator do wszystkich stylów odtwarzacza pełnoekranowego.',
-    pauseWhenUnfocused: 'Wstrzymaj, gdy Psysonic nie jest aktywny',
+    pauseWhenUnfocused: 'Wstrzymaj, gdy frogsonic nie jest aktywny',
     pauseWhenUnfocusedHint:
       'Zatrzymuje renderowanie wizualizatora, gdy aktywne jest inne okno, aby zmniejszyć użycie procesora i GPU.',
     mode: 'Tryb domyślny',

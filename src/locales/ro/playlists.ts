@@ -131,7 +131,7 @@ export const playlists = {
     count_one: '{{count}} playlist',
     count_other: '{{count}} playlisturi',
     localOnlyNotice:
-      'Folderele sunt salvate doar în Psysonic pe acest dispozitiv. Navidrome și API-ul Subsonic nu acceptă foldere de playlisturi, așa că structura nu este stocată pe serverul tău și nu se sincronizează cu celelalte dispozitive și aplicații ale tale.',
+      'Folderele sunt salvate doar în frogsonic pe acest dispozitiv. Navidrome și API-ul Subsonic nu acceptă foldere de playlisturi, așa că structura nu este stocată pe serverul tău și nu se sincronizează cu celelalte dispozitive și aplicații ale tale.',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

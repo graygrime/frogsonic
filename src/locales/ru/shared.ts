@@ -41,7 +41,7 @@ export const shared = {
   shareType: { track: 'Трек', album: 'Альбом', artist: 'Исполнитель', playlist: 'Плейлист', queue: 'Очередь', collection: 'Подборка' },
   previousArtwork: 'Предыдущие обложки',
   nextArtwork: 'Следующие обложки',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Почему {{method}} недоступен',
   unavailableDefault: 'Этот способ публикации недоступен.',
@@ -55,7 +55,7 @@ export const shared = {
   reasonComposerUnsupported: 'Этим способом нельзя делиться ссылками на композиторов.',
   reasonNoResources: 'Нечем поделиться.',
   navidromeSharingTitle: 'Общий доступ через Navidrome',
-  navidromeSharingDesc: 'Добавляет ссылки Navidrome как дополнительный способ поделиться и включает управление ими. Когда настройка выключена, сразу используются ссылки Psysonic.',
+  navidromeSharingDesc: 'Добавляет ссылки Navidrome как дополнительный способ поделиться и включает управление ими. Когда настройка выключена, сразу используются ссылки frogsonic.',
   allowDownloadsTitle: 'Разрешить скачивание',
   allowDownloadsDesc: 'Новые ссылки Navidrome позволяют получателям скачивать общие файлы, если скачивание разрешено на сервере.',
 };

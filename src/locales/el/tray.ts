@@ -3,6 +3,6 @@ export const tray = {
   nextTrack: 'Επόμενο Κομμάτι',
   previousTrack: 'Προηγούμενο Κομμάτι',
   showHide: 'Εμφάνιση / Απόκρυψη',
-  exitPsysonic: 'Κλείσιμο Psysonic',
+  exitPsysonic: 'Κλείσιμο frogsonic',
   nothingPlaying: 'Δεν γίνεται αναπαραγωγή',
 };

@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Indietro',
-  orbitDoubleClickHint: 'Doppio-click per aggiungere questo brano alla coda Orbit',
+  orbitDoubleClickHint: 'Doppio-click per aggiungere questo brano alla coda Pond',
   playAll: 'Riproduci tutto',
   shareAlbum: 'Condividi album',
   enqueue: 'Accoda',

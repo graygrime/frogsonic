@@ -3,6 +3,6 @@ export const tray = {
   nextTrack: 'Următoarea Piesă',
   previousTrack: 'Piesa Anterioară',
   showHide: 'Arată / Ascunde',
-  exitPsysonic: 'Ieși din Psysonic',
+  exitPsysonic: 'Ieși din frogsonic',
   nothingPlaying: 'Nimic nu este redat',
 };

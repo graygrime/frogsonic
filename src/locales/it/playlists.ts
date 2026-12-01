@@ -131,7 +131,7 @@ export const playlists = {
     count_one: '{{count}} playlist',
     count_other: '{{count}} playlist',
     localOnlyNotice:
-      'Le cartelle vengono salvate solo in Psysonic su questo dispositivo. Navidrome e l\'API Subsonic non supportano nativamente le cartelle di playlist, quindi la struttura non viene memorizzata sul server né sincronizzata con gli altri tuoi dispositivi e app.',
+      'Le cartelle vengono salvate solo in frogsonic su questo dispositivo. Navidrome e l\'API Subsonic non supportano nativamente le cartelle di playlist, quindi la struttura non viene memorizzata sul server né sincronizzata con gli altri tuoi dispositivi e app.',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

@@ -1,3 +1,15 @@
+# frogsonic
+
+A personal fork of [Psysonic](https://github.com/Psysonic/psysonic) (GPLv3) with a MusicBee-style layout:
+an artist panel that filters the album wall, an inline album flyout, and a tab row under a top player bar.
+Not affiliated with or endorsed by the Psysonic project. "Psysonic" and "Orbit" are trademarks of the
+Psysonic maintainers (see TRADEMARK.md); this fork uses its own name, frog icon, and renames Orbit to "Pond".
+
+Builds: Actions tab, workflow "build" (unsigned Windows and Apple Silicon installers on the Releases page).
+Base: Psysonic app-v1.56.0. Upstream updates are merged by hand; the in-app updater is disabled.
+
+---
+
 <div align="center">
 
   <img src="public/psysonic-inapp-logo.svg" alt="Psysonic Logo" width="320"/>

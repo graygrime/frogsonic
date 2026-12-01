@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: 'Κομμάτι', album: 'Άλμπουμ', artist: 'Καλλιτέχνης', playlist: 'Λίστα αναπαραγωγής', queue: 'Ουρά', collection: 'Συλλογή' },
   previousArtwork: 'Προηγούμενα εξώφυλλα',
   nextArtwork: 'Επόμενα εξώφυλλα',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Γιατί η μέθοδος {{method}} δεν είναι διαθέσιμη',
   unavailableDefault: 'Αυτή η μέθοδος κοινοποίησης δεν είναι διαθέσιμη.',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: 'Σύνδεσμοι συνθετών δεν μπορούν να κοινοποιηθούν με αυτήν τη μέθοδο.',
   reasonNoResources: 'Δεν υπάρχει τίποτα για κοινοποίηση.',
   navidromeSharingTitle: 'Κοινή χρήση Navidrome',
-  navidromeSharingDesc: 'Προσθέτει τους συνδέσμους κοινής χρήσης Navidrome ως προαιρετική μέθοδο κοινής χρήσης και ενεργοποιεί τη διαχείριση αυτών. Όταν είναι απενεργοποιημένο, η κοινή χρήση χρησιμοποιεί απευθείας τους συνδέσμους Psysonic.',
+  navidromeSharingDesc: 'Προσθέτει τους συνδέσμους κοινής χρήσης Navidrome ως προαιρετική μέθοδο κοινής χρήσης και ενεργοποιεί τη διαχείριση αυτών. Όταν είναι απενεργοποιημένο, η κοινή χρήση χρησιμοποιεί απευθείας τους συνδέσμους frogsonic.',
   allowDownloadsTitle: 'Να επιτρέπονται οι λήψεις',
   allowDownloadsDesc: 'Καινούργιοι σύνδεσμοι κοινής χρήσης Navidrome επιτρέπουν στους παραλήπτες να κατεβάζουν κοινόχρηστα αρχεία όσο οι λήψεις είναι ενεργοποιημένες στο διακομιστή.',
 };

@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: 'Titel', album: 'Album', artist: 'Künstler', playlist: 'Playlist', queue: 'Warteschlange', collection: 'Sammlung' },
   previousArtwork: 'Vorherige Cover',
   nextArtwork: 'Nächste Cover',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Warum {{method}} nicht verfügbar ist',
   unavailableDefault: 'Diese Freigabemethode ist nicht verfügbar.',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: 'Komponisten-Links können mit dieser Methode nicht geteilt werden.',
   reasonNoResources: 'Es gibt nichts zu teilen.',
   navidromeSharingTitle: 'Navidrome-Freigaben',
-  navidromeSharingDesc: 'Fügt Navidrome-Freigabelinks als optionale Methode hinzu und aktiviert deren Verwaltung. Wenn deaktiviert, werden direkt Psysonic-Links verwendet.',
+  navidromeSharingDesc: 'Fügt Navidrome-Freigabelinks als optionale Methode hinzu und aktiviert deren Verwaltung. Wenn deaktiviert, werden direkt frogsonic-Links verwendet.',
   allowDownloadsTitle: 'Downloads erlauben',
   allowDownloadsDesc: 'Neue Navidrome-Freigaben erlauben Empfängern den Download der geteilten Dateien, wenn Downloads auf dem Server aktiviert sind.',
 };

@@ -1,6 +1,6 @@
 export const licenses = {
   title: 'Licences Open Source',
-  intro: 'Psysonic est construit sur des logiciels open source. La liste ci-dessous montre chaque dépendance livrée avec l\'application, avec sa version, sa licence et le texte de licence complet.',
+  intro: 'frogsonic est construit sur des logiciels open source. La liste ci-dessous montre chaque dépendance livrée avec l\'application, avec sa version, sa licence et le texte de licence complet.',
   highlights: 'Dépendances principales',
   searchPlaceholder: 'Rechercher par nom, version ou licence…',
   noResults: 'Aucun résultat.',

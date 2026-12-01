@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: '曲目', album: '专辑', artist: '艺术家', playlist: '播放列表', queue: '队列', collection: '合集' },
   previousArtwork: '上一组封面',
   nextArtwork: '下一组封面',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: '{{method}} 不可用的原因',
   unavailableDefault: '此分享方式不可用。',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: '此方式不支持分享作曲家链接。',
   reasonNoResources: '没有可分享的内容。',
   navidromeSharingTitle: 'Navidrome 分享',
-  navidromeSharingDesc: '将 Navidrome 共享链接添加为可选分享方式，并启用共享链接管理。关闭时会直接使用 Psysonic 链接。',
+  navidromeSharingDesc: '将 Navidrome 共享链接添加为可选分享方式，并启用共享链接管理。关闭时会直接使用 frogsonic 链接。',
   allowDownloadsTitle: '允许下载',
   allowDownloadsDesc: '如果服务器已启用下载，新建的 Navidrome 分享将允许接收者下载共享文件。',
 };

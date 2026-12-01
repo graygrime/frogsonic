@@ -1,0 +1,49 @@
+name: build
+
+# Builds unsigned frogsonic installers for Windows (NSIS) and macOS (Apple Silicon)
+# and publishes them as a GitHub release. Run manually from the Actions tab,
+# or push a tag starting with "v".
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target aarch64-apple-darwin
+            rust_targets: aarch64-apple-darwin
+          - platform: windows-latest
+            args: --bundles nsis
+            rust_targets: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: frogsonic-build-${{ github.run_number }}
+          releaseName: "frogsonic build ${{ github.run_number }}"
+          releaseBody: "Unsigned personal build. Windows: run the -setup.exe (SmartScreen: More info, Run anyway). macOS: open the .dmg, drag to Applications, then run: xattr -dr com.apple.quarantine /Applications/frogsonic.app"
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}

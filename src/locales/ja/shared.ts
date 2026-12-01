@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: 'トラック', album: 'アルバム', artist: 'アーティスト', playlist: 'プレイリスト', queue: 'キュー', collection: 'コレクション' },
   previousArtwork: '前のカバー',
   nextArtwork: '次のカバー',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: '{{method}} を利用できない理由',
   unavailableDefault: 'この共有方法は利用できません。',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: 'この方法では作曲者のリンクを共有できません。',
   reasonNoResources: '共有する項目がありません。',
   navidromeSharingTitle: 'Navidrome 共有',
-  navidromeSharingDesc: 'Navidrome の共有リンクを任意の共有方法として追加し、リンク管理を有効にします。オフの場合は Psysonic リンクを直接使用します。',
+  navidromeSharingDesc: 'Navidrome の共有リンクを任意の共有方法として追加し、リンク管理を有効にします。オフの場合は frogsonic リンクを直接使用します。',
   allowDownloadsTitle: 'ダウンロードを許可',
   allowDownloadsDesc: 'サーバーでダウンロードが有効な場合、新しい Navidrome 共有から共有ファイルをダウンロードできるようにします。',
 };

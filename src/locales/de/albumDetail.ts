@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Zurück',
-  orbitDoubleClickHint: 'Doppelklick fügt diesen Titel zur Orbit-Queue hinzu',
+  orbitDoubleClickHint: 'Doppelklick fügt diesen Titel zur Pond-Queue hinzu',
   playAll: 'Alle abspielen',
   shareAlbum: 'Album teilen',
   enqueue: 'Einreihen',

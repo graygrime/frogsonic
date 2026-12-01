@@ -3,6 +3,6 @@ export const tray = {
   nextTrack: 'Volgende nummer',
   previousTrack: 'Vorige nummer',
   showHide: 'Tonen / Verbergen',
-  exitPsysonic: 'Psysonic afsluiten',
+  exitPsysonic: 'frogsonic afsluiten',
   nothingPlaying: 'Niets wordt afgespeeld',
 };

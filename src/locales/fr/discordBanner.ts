@@ -1,6 +1,6 @@
 export const discordBanner = {
-  ariaLabel: 'Rejoindre Psysonic sur Discord',
-  message: 'Rejoignez la communauté Psysonic sur Discord',
+  ariaLabel: 'Rejoindre frogsonic sur Discord',
+  message: 'Rejoignez la communauté frogsonic sur Discord',
   join: 'Rejoindre',
   neverShow: 'Ne plus afficher',
   close: 'Ignorer',

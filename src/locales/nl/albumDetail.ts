@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Terug',
-  orbitDoubleClickHint: 'Dubbelklik om dit nummer aan de Orbit-wachtrij toe te voegen',
+  orbitDoubleClickHint: 'Dubbelklik om dit nummer aan de Pond-wachtrij toe te voegen',
   playAll: 'Alles afspelen',
   shareAlbum: 'Album delen',
   enqueue: 'In wachtrij',

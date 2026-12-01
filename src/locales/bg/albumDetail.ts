@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Назад',
-  orbitDoubleClickHint: 'Кликнете два пъти, за да добавите тази песен към опашката на Orbit',
+  orbitDoubleClickHint: 'Кликнете два пъти, за да добавите тази песен към опашката на Pond',
   playAll: 'Пусни всички',
   shareAlbum: 'Сподели албума',
   enqueue: 'Добави в опашката',

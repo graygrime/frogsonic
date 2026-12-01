@@ -131,7 +131,7 @@ export const playlists = {
     count_one: '{{count}} lista',
     count_other: '{{count}} listas',
     localOnlyNotice:
-      'Las carpetas se guardan solo en Psysonic en este dispositivo. Navidrome y la API de Subsonic no admiten carpetas de listas, por lo que la estructura no se guarda en tu servidor ni se sincroniza con tus otros dispositivos y aplicaciones.',
+      'Las carpetas se guardan solo en frogsonic en este dispositivo. Navidrome y la API de Subsonic no admiten carpetas de listas, por lo que la estructura no se guarda en tu servidor ni se sincroniza con tus otros dispositivos y aplicaciones.',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

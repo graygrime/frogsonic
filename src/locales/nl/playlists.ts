@@ -131,7 +131,7 @@ export const playlists = {
     count_one: '{{count}} playlist',
     count_other: '{{count}} playlists',
     localOnlyNotice:
-      'Mappen worden alleen in Psysonic op dit apparaat opgeslagen. Navidrome en de Subsonic-API ondersteunen geen playlistmappen, dus de structuur wordt niet op je server opgeslagen of met je andere apparaten en apps gesynchroniseerd.',
+      'Mappen worden alleen in frogsonic op dit apparaat opgeslagen. Navidrome en de Subsonic-API ondersteunen geen playlistmappen, dus de structuur wordt niet op je server opgeslagen of met je andere apparaten en apps gesynchroniseerd.',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

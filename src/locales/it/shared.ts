@@ -39,7 +39,7 @@ export const shared = {
   shareType: { track: 'Brano', album: 'Album', artist: 'Artista', playlist: 'Playlist', queue: 'Coda', collection: 'Raccolta' },
   previousArtwork: 'Copertine precedenti',
   nextArtwork: 'Copertine successive',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Perché {{method}} non è disponibile',
   unavailableDefault: 'Questo metodo di condivisione non è disponibile.',
@@ -53,7 +53,7 @@ export const shared = {
   reasonComposerUnsupported: 'Questo metodo non consente di condividere link ai compositori.',
   reasonNoResources: 'Non c’è nulla da condividere.',
   navidromeSharingTitle: 'Condivisione Navidrome',
-  navidromeSharingDesc: 'Aggiunge i link condivisi di Navidrome come metodo facoltativo e ne abilita la gestione. Se disattivato, la condivisione usa direttamente i link Psysonic.',
+  navidromeSharingDesc: 'Aggiunge i link condivisi di Navidrome come metodo facoltativo e ne abilita la gestione. Se disattivato, la condivisione usa direttamente i link frogsonic.',
   allowDownloadsTitle: 'Consenti download',
   allowDownloadsDesc: 'Le nuove condivisioni Navidrome consentono di scaricare i file condivisi se i download sono abilitati sul server.',
 };

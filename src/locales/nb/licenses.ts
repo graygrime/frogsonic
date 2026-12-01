@@ -1,6 +1,6 @@
 export const licenses = {
   title: 'Åpen kildekode-lisenser',
-  intro: 'Psysonic er bygget på åpen kildekode-programvare. Listen nedenfor viser hver avhengighet som leveres med appen, med versjon, lisens og full lisenstekst.',
+  intro: 'frogsonic er bygget på åpen kildekode-programvare. Listen nedenfor viser hver avhengighet som leveres med appen, med versjon, lisens og full lisenstekst.',
   highlights: 'Sentrale avhengigheter',
   searchPlaceholder: 'Søk etter navn, versjon eller lisens…',
   noResults: 'Ingen treff.',

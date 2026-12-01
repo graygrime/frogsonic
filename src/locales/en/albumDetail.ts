@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Back',
-  orbitDoubleClickHint: 'Double-click to add this track to the Orbit queue',
+  orbitDoubleClickHint: 'Double-click to add this track to the Pond queue',
   playAll: 'Play All',
   shareAlbum: 'Share album',
   enqueue: 'Enqueue',

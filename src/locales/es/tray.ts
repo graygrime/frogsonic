@@ -3,6 +3,6 @@ export const tray = {
   nextTrack: 'Pista siguiente',
   previousTrack: 'Pista anterior',
   showHide: 'Mostrar / Ocultar',
-  exitPsysonic: 'Salir de Psysonic',
+  exitPsysonic: 'Salir de frogsonic',
   nothingPlaying: 'Nada en reproducción',
 };

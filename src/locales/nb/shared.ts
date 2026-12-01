@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: 'Spor', album: 'Album', artist: 'Artist', playlist: 'Spilleliste', queue: 'Kø', collection: 'Samling' },
   previousArtwork: 'Forrige omslag',
   nextArtwork: 'Neste omslag',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Hvorfor {{method}} er utilgjengelig',
   unavailableDefault: 'Denne delingsmetoden er utilgjengelig.',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: 'Komponistlenker kan ikke deles med denne metoden.',
   reasonNoResources: 'Det er ingenting å dele.',
   navidromeSharingTitle: 'Navidrome-deling',
-  navidromeSharingDesc: 'Legger til delte Navidrome-lenker som en valgfri delingsmetode og aktiverer administrasjon av dem. Når dette er av, brukes Psysonic-lenker direkte.',
+  navidromeSharingDesc: 'Legger til delte Navidrome-lenker som en valgfri delingsmetode og aktiverer administrasjon av dem. Når dette er av, brukes frogsonic-lenker direkte.',
   allowDownloadsTitle: 'Tillat nedlastinger',
   allowDownloadsDesc: 'Nye Navidrome-delinger lar mottakere laste ned delte filer når nedlastinger er aktivert på serveren.',
 };

@@ -1,6 +1,6 @@
 export const licenses = {
   title: 'Licencias de Código Abierto',
-  intro: 'Psysonic se basa en software de código abierto. La lista siguiente muestra cada dependencia incluida con la aplicación, con su versión, licencia y el texto completo de la licencia.',
+  intro: 'frogsonic se basa en software de código abierto. La lista siguiente muestra cada dependencia incluida con la aplicación, con su versión, licencia y el texto completo de la licencia.',
   highlights: 'Dependencias principales',
   searchPlaceholder: 'Buscar por nombre, versión o licencia…',
   noResults: 'Sin resultados.',

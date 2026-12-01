@@ -135,7 +135,7 @@ export const playlists = {
     count_many: '{{count}} плейлістів',
     count_other: '{{count}} плейлістів',
     localOnlyNotice:
-      'Папки зберігаються лише в Psysonic на цьому пристрої. Navidrome та Subsonic API не підтримують папки плейлістів нативно, тому структура не зберігається на сервері та не синхронізується з іншими пристроями й додатками.',
+      'Папки зберігаються лише в frogsonic на цьому пристрої. Navidrome та Subsonic API не підтримують папки плейлістів нативно, тому структура не зберігається на сервері та не синхронізується з іншими пристроями й додатками.',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

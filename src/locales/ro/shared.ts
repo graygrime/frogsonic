@@ -39,7 +39,7 @@ export const shared = {
   shareType: { track: 'Piesă', album: 'Album', artist: 'Artist', playlist: 'Listă de redare', queue: 'Coadă', collection: 'Colecție' },
   previousArtwork: 'Coperți anterioare',
   nextArtwork: 'Coperți următoare',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'De ce {{method}} nu este disponibil',
   unavailableDefault: 'Această metodă de distribuire nu este disponibilă.',
@@ -53,7 +53,7 @@ export const shared = {
   reasonComposerUnsupported: 'Linkurile către compozitori nu pot fi distribuite prin această metodă.',
   reasonNoResources: 'Nu există nimic de distribuit.',
   navidromeSharingTitle: 'Distribuire prin Navidrome',
-  navidromeSharingDesc: 'Adaugă linkurile partajate Navidrome ca metodă opțională și permite administrarea lor. Când opțiunea este dezactivată, sunt folosite direct linkurile Psysonic.',
+  navidromeSharingDesc: 'Adaugă linkurile partajate Navidrome ca metodă opțională și permite administrarea lor. Când opțiunea este dezactivată, sunt folosite direct linkurile frogsonic.',
   allowDownloadsTitle: 'Permite descărcările',
   allowDownloadsDesc: 'Noile distribuiri Navidrome permit descărcarea fișierelor partajate dacă descărcările sunt activate pe server.',
 };

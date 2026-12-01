@@ -131,7 +131,7 @@ export const playlists = {
     count_one: '{{count}} Playlist',
     count_other: '{{count}} Playlists',
     localOnlyNotice:
-      'Ordner werden nur in Psysonic auf diesem Gerät gespeichert. Navidrome und die Subsonic-API unterstützen keine Playlist-Ordner, daher wird die Ordnerstruktur nicht auf deinem Server gespeichert und nicht mit deinen anderen Geräten und Apps synchronisiert.',
+      'Ordner werden nur in frogsonic auf diesem Gerät gespeichert. Navidrome und die Subsonic-API unterstützen keine Playlist-Ordner, daher wird die Ordnerstruktur nicht auf deinem Server gespeichert und nicht mit deinen anderen Geräten und Apps synchronisiert.',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

@@ -1,6 +1,6 @@
 export const licenses = {
   title: 'Open-Source-Lizenzen',
-  intro: 'Psysonic basiert auf Open-Source-Software. Die untenstehende Liste zeigt jede Abhängigkeit, die mit der App ausgeliefert wird, inklusive Version, Lizenz und vollständigem Lizenztext.',
+  intro: 'frogsonic basiert auf Open-Source-Software. Die untenstehende Liste zeigt jede Abhängigkeit, die mit der App ausgeliefert wird, inklusive Version, Lizenz und vollständigem Lizenztext.',
   highlights: 'Wichtige Abhängigkeiten',
   searchPlaceholder: 'Suche nach Name, Version oder Lizenz…',
   noResults: 'Keine Treffer.',

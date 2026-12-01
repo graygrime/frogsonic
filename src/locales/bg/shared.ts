@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: 'Песен', album: 'Албум', artist: 'Изпълнител', playlist: 'Плейлист', queue: 'Опашка', collection: 'Колекция' },
   previousArtwork: 'Предишни обложки',
   nextArtwork: 'Следващи обложки',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Защо {{method}} не е наличен',
   unavailableDefault: 'Този начин за споделяне не е наличен.',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: 'Връзки към композитори не могат да се споделят по този начин.',
   reasonNoResources: 'Няма какво да бъде споделено.',
   navidromeSharingTitle: 'Споделяне чрез Navidrome',
-  navidromeSharingDesc: 'Добавя споделените връзки на Navidrome като незадължителен метод и включва управлението им. Когато е изключено, споделянето използва директно връзки на Psysonic.',
+  navidromeSharingDesc: 'Добавя споделените връзки на Navidrome като незадължителен метод и включва управлението им. Когато е изключено, споделянето използва директно връзки на frogsonic.',
   allowDownloadsTitle: 'Разрешаване на изтегляния',
   allowDownloadsDesc: 'Новите споделяния чрез Navidrome позволяват изтегляне на файловете, ако изтеглянията са разрешени на сървъра.',
 };

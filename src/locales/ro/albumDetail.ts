@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Înapoi',
-  orbitDoubleClickHint: 'Apasă dublu-clic pentru a adăuga această piesă în coada Orbit',
+  orbitDoubleClickHint: 'Apasă dublu-clic pentru a adăuga această piesă în coada Pond',
   playAll: 'Redă tot',
   shareAlbum: 'Distribuie Albumul',
   enqueue: 'Adaugă în coadă',

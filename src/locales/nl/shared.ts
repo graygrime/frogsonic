@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: 'Nummer', album: 'Album', artist: 'Artiest', playlist: 'Afspeellijst', queue: 'Wachtrij', collection: 'Verzameling' },
   previousArtwork: 'Vorige hoezen',
   nextArtwork: 'Volgende hoezen',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Waarom {{method}} niet beschikbaar is',
   unavailableDefault: 'Deze deelmethode is niet beschikbaar.',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: 'Componistlinks kunnen niet met deze methode worden gedeeld.',
   reasonNoResources: 'Er is niets om te delen.',
   navidromeSharingTitle: 'Delen via Navidrome',
-  navidromeSharingDesc: 'Voegt gedeelde Navidrome-links toe als optionele deelmethode en schakelt het beheer ervan in. Als dit uitstaat, worden Psysonic-links direct gebruikt.',
+  navidromeSharingDesc: 'Voegt gedeelde Navidrome-links toe als optionele deelmethode en schakelt het beheer ervan in. Als dit uitstaat, worden frogsonic-links direct gebruikt.',
   allowDownloadsTitle: 'Downloads toestaan',
   allowDownloadsDesc: 'Nieuwe Navidrome-deellinks laten ontvangers gedeelde bestanden downloaden als downloads op de server zijn ingeschakeld.',
 };

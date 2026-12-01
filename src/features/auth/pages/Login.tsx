@@ -25,7 +25,7 @@ import { scheduleStartupSplashDismiss } from '@/app/startupSplash';
 import { admitSuccessfulPingForProfile } from '@/lib/server/serverEndpoint';
 
 const PsysonicLogo = () => (
-  <img src="/logo-psysonic.png" width="64" height="64" alt="Psysonic" draggable={false} style={{ borderRadius: 18 }} />
+  <img src="/logo-psysonic.png" width="64" height="64" alt="frogsonic" draggable={false} style={{ borderRadius: 18 }} />
 );
 
 export default function Login() {
@@ -341,7 +341,7 @@ export default function Login() {
         <div className="login-logo">
           <PsysonicLogo />
         </div>
-        <h1 className="login-title">Psysonic</h1>
+        <h1 className="login-title">frogsonic</h1>
         <p className="login-subtitle">{t('login.subtitle')}</p>
 
         {/* Saved servers quick-connect */}

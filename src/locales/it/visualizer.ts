@@ -18,7 +18,7 @@ export const visualizer = {
     enableNowPlayingHint: 'Aggiunge il visualizzatore come scheda nella pagina In Riproduzione.',
     enableFullscreen: 'Mostra nel lettore a schermo intero',
     enableFullscreenHint: 'Aggiunge il visualizzatore a tutti gli stili del lettore a schermo intero.',
-    pauseWhenUnfocused: 'Metti in pausa quando Psysonic non è attivo',
+    pauseWhenUnfocused: 'Metti in pausa quando frogsonic non è attivo',
     pauseWhenUnfocusedHint:
       'Interrompe il rendering del visualizzatore mentre è attiva un’altra finestra per ridurre l’uso di CPU e GPU.',
     mode: 'Modalità predefinita',

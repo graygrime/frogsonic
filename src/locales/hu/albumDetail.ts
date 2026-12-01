@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Vissza',
-  orbitDoubleClickHint: 'Kattints duplán a szám Orbit-sorhoz adásához',
+  orbitDoubleClickHint: 'Kattints duplán a szám Pond-sorhoz adásához',
   playAll: 'Összes lejátszása',
   shareAlbum: 'Album megosztása',
   enqueue: 'Sorba',

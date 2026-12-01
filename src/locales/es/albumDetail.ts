@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Volver',
-  orbitDoubleClickHint: 'Doble clic para añadir esta canción a la cola Orbit',
+  orbitDoubleClickHint: 'Doble clic para añadir esta canción a la cola Pond',
   playAll: 'Reproducir Todo',
   shareAlbum: 'Compartir álbum',
   enqueue: 'Agregar a la Cola',

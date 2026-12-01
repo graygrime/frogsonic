@@ -18,7 +18,7 @@ export const visualizer = {
     enableNowPlayingHint: 'Додає візуалізатор як картку на сторінці «Зараз грає».',
     enableFullscreen: 'Показувати в повноекранному плеєрі',
     enableFullscreenHint: 'Додає візуалізатор до всіх стилів повноекранного плеєра.',
-    pauseWhenUnfocused: 'Призупиняти, коли Psysonic неактивний',
+    pauseWhenUnfocused: 'Призупиняти, коли frogsonic неактивний',
     pauseWhenUnfocusedHint:
       'Зупиняє відтворення візуалізатора, поки активне інше вікно, щоб зменшити навантаження на процесор і відеокарту.',
     mode: 'Режим за замовчуванням',

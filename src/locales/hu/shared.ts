@@ -37,7 +37,7 @@ export const shared = {
   shareType: { track: 'Szám', album: 'Album', artist: 'Előadó', playlist: 'Lejátszási lista', queue: 'Lejátszási sor', collection: 'Válogatás' },
   previousArtwork: 'Előző borítók',
   nextArtwork: 'Következő borítók',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Miért nem érhető el: {{method}}',
   unavailableDefault: 'Ez a megosztási mód nem érhető el.',
@@ -51,7 +51,7 @@ export const shared = {
   reasonComposerUnsupported: 'Ezzel a móddal nem oszthatók meg zeneszerzői linkek.',
   reasonNoResources: 'Nincs mit megosztani.',
   navidromeSharingTitle: 'Navidrome-megosztás',
-  navidromeSharingDesc: 'Opcionális megosztási módszerként hozzáadja a Navidrome megosztott hivatkozásait, és engedélyezi a kezelésüket. Kikapcsolva a megosztás közvetlenül Psysonic-hivatkozásokat használ.',
+  navidromeSharingDesc: 'Opcionális megosztási módszerként hozzáadja a Navidrome megosztott hivatkozásait, és engedélyezi a kezelésüket. Kikapcsolva a megosztás közvetlenül frogsonic-hivatkozásokat használ.',
   allowDownloadsTitle: 'Letöltések engedélyezése',
   allowDownloadsDesc: 'Az új Navidrome-megosztások engedélyezik a megosztott fájlok letöltését, ha a letöltés a szerveren is engedélyezve van.',
 };

@@ -41,7 +41,7 @@ export const shared = {
   shareType: { track: 'Utwór', album: 'Album', artist: 'Wykonawca', playlist: 'Playlista', queue: 'Kolejka', collection: 'Kolekcja' },
   previousArtwork: 'Poprzednie okładki',
   nextArtwork: 'Następne okładki',
-  methodPsysonic: 'Psysonic',
+  methodPsysonic: 'frogsonic',
   methodNavidrome: 'Navidrome',
   methodHelpLabel: 'Dlaczego {{method}} jest niedostępny',
   unavailableDefault: 'Ta metoda udostępniania jest niedostępna.',
@@ -55,7 +55,7 @@ export const shared = {
   reasonComposerUnsupported: 'Ta metoda nie pozwala udostępniać linków do kompozytorów.',
   reasonNoResources: 'Nie ma nic do udostępnienia.',
   navidromeSharingTitle: 'Udostępnianie przez Navidrome',
-  navidromeSharingDesc: 'Dodaje łącza udostępniane przez Navidrome jako opcjonalną metodę i włącza zarządzanie nimi. Po wyłączeniu używane są bezpośrednio łącza Psysonic.',
+  navidromeSharingDesc: 'Dodaje łącza udostępniane przez Navidrome jako opcjonalną metodę i włącza zarządzanie nimi. Po wyłączeniu używane są bezpośrednio łącza frogsonic.',
   allowDownloadsTitle: 'Zezwalaj na pobieranie',
   allowDownloadsDesc: 'Nowe udostępnienia Navidrome pozwalają odbiorcom pobierać udostępnione pliki, jeśli pobieranie jest włączone na serwerze.',
 };

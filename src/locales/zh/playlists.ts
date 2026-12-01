@@ -129,7 +129,7 @@ export const playlists = {
     count_one: '{{count}} 个播放列表',
     count_other: '{{count}} 个播放列表',
     localOnlyNotice:
-      '文件夹仅保存在此设备上的 Psysonic 中。Navidrome 和 Subsonic API 不支持播放列表文件夹，因此该结构不会存储在你的服务器上，也不会同步到你的其他设备和应用。',
+      '文件夹仅保存在此设备上的 frogsonic 中。Navidrome 和 Subsonic API 不支持播放列表文件夹，因此该结构不会存储在你的服务器上，也不会同步到你的其他设备和应用。',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

@@ -3,6 +3,6 @@ export const tray = {
   nextTrack: '次のトラック',
   previousTrack: '前のトラック',
   showHide: '表示 / 非表示',
-  exitPsysonic: 'Psysonic を終了',
+  exitPsysonic: 'frogsonic を終了',
   nothingPlaying: '何も再生されていません',
 };

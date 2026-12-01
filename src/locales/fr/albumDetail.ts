@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Retour',
-  orbitDoubleClickHint: 'Double-clic pour ajouter ce morceau à la file Orbit',
+  orbitDoubleClickHint: 'Double-clic pour ajouter ce morceau à la file Pond',
   playAll: 'Tout lire',
   shareAlbum: 'Partager l\'album',
   enqueue: 'Mettre en file',

@@ -30,7 +30,6 @@ import {
 } from '../constants/appScroll';
 import ConnectionIndicator from '@/app/ConnectionIndicator';
 import { MusicNetworkIndicator } from '@/music-network/ui';
-import AppUpdater from '@/features/updater/components/AppUpdater';
 import TitleBar from '@/app/TitleBar';
 import { OrbitSessionBar, OrbitStartTrigger } from '@/features/orbit';
 import { useOrbitHost } from '@/features/orbit';
@@ -364,7 +363,6 @@ export function AppShell() {
       <OrbitAccountPicker />
       <OrbitHelpModal />
       {!perfFlags.disableTooltipPortal && <TooltipPortal />}
-      <AppUpdater />
     </div>
   );
 }

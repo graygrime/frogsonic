@@ -18,7 +18,7 @@ export const visualizer = {
     enableNowPlayingHint: 'Добавя визуализатора като карта в страницата „В момента звучи“.',
     enableFullscreen: 'Показване в плейъра на цял екран',
     enableFullscreenHint: 'Добавя визуализатора във всички стилове на плейъра на цял екран.',
-    pauseWhenUnfocused: 'Пауза, когато Psysonic не е на фокус',
+    pauseWhenUnfocused: 'Пауза, когато frogsonic не е на фокус',
     pauseWhenUnfocusedHint:
       'Спира изобразяването на визуализатора, докато е активен друг прозорец, за да намали използването на процесора и видеокартата.',
     mode: 'Режим по подразбиране',

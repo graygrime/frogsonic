@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: '戻る',
-  orbitDoubleClickHint: 'ダブルクリックでこのトラックを Orbit キューに追加',
+  orbitDoubleClickHint: 'ダブルクリックでこのトラックを Pond キューに追加',
   playAll: 'すべて再生',
   shareAlbum: 'アルバムを共有',
   enqueue: 'キューに追加',

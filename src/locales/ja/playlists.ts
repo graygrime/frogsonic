@@ -131,7 +131,7 @@ export const playlists = {
     count_one: '{{count}} 個のプレイリスト',
     count_other: '{{count}} 個のプレイリスト',
     localOnlyNotice:
-      'フォルダーはこのデバイス上の Psysonic にのみ保存されます。Navidrome と Subsonic API にはプレイリストフォルダーのネイティブ対応がないため、この構造はサーバーには保存されず、他のデバイスやアプリとも同期されません。',
+      'フォルダーはこのデバイス上の frogsonic にのみ保存されます。Navidrome と Subsonic API にはプレイリストフォルダーのネイティブ対応がないため、この構造はサーバーには保存されず、他のデバイスやアプリとも同期されません。',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {

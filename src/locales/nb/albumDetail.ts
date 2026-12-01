@@ -1,6 +1,6 @@
 export const albumDetail = {
   back: 'Tilbake',
-  orbitDoubleClickHint: 'Dobbeltklikk for å legge dette sporet til Orbit-køen',
+  orbitDoubleClickHint: 'Dobbeltklikk for å legge dette sporet til Pond-køen',
   playAll: 'Spill alt',
   shareAlbum: 'Del album',
   enqueue: 'Legg i kø',

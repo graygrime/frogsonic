@@ -131,7 +131,7 @@ export const playlists = {
     count_one: '{{count}} playlist',
     count_other: '{{count}} playlists',
     localOnlyNotice:
-      'Les dossiers sont enregistrés uniquement dans Psysonic sur cet appareil. Navidrome et l\'API Subsonic ne prennent pas en charge les dossiers de playlists, la structure n\'est donc pas stockée sur ton serveur ni synchronisée avec tes autres appareils et applications.',
+      'Les dossiers sont enregistrés uniquement dans frogsonic sur cet appareil. Navidrome et l\'API Subsonic ne prennent pas en charge les dossiers de playlists, la structure n\'est donc pas stockée sur ton serveur ni synchronisée avec tes autres appareils et applications.',
   },
   // Playlist tags (local labels, filter chips on the Playlists page)
   tags: {
